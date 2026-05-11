@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JPM Grup WA Premium | Admin Panel Mudah</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #075e54, #128c7e);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .badge-cuan {
+      background: #fbbf24;
+      color: #1f2937;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .kategori {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .kategori-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .kategori-btn.active, .kategori-btn:hover {
+      background: #25d366;
+      color: #075e54;
+    }
+
+    .grid-grup {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card-grup {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .card-grup:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-join {
+      background: #25d366;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* PANEL ADMIN - VERSI MUDAH AKSES */
+    .admin-panel {
+      background: #1e293b;
+      color: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 30px;
+      display: none;
+      border: 2px solid #f59e0b;
+    }
+
+    .admin-panel.show {
+      display: block;
+    }
+
+    .admin-panel h3 {
+      color: #fbbf24;
+      margin-bottom: 15px;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-admin {
+      background: #f59e0b;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .btn-admin.danger {
+      background: #ef4444;
+    }
+
+    .link-list {
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .link-item {
+      background: #334155;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      word-break: break-all;
+    }
+
+    /* Modal Pembayaran */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 30px;
+      padding: 25px;
+      text-align: center;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .qris-img {
+      width: 100%;
+      max-width: 250px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .contact-buttons a {
+      flex: 1;
+      padding: 10px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .how-to-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 30px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 15px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .admin-trigger {
+      background: rgba(0,0,0,0.3);
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📱 JPM Grup WA Premium</h1>
+    <p>Akses grup eksklusif • Hanya Rp1.000</p>
+    <div class="badge-cuan">‼️ Bayar = Dapat Link Grup (Tidak Ditambahkan Admin)</div>
+  </div>
+
+  <!-- Filter Kategori -->
+  <div class="kategori">
+    <button class="kategori-btn active" data-kategori="semua">Semua Grup</button>
+    <button class="kategori-btn" data-kategori="bisnis">Bisnis & Jualan</button>
+    <button class="kategori-btn" data-kategori="investasi">Investasi & Crypto</button>
+    <button class="kategori-btn" data-kategori="edukasi">Edukasi & Kursus</button>
+  </div>
+
+  <!-- Daftar Grup -->
+  <div class="grid-grup" id="daftarGrup"></div>
+
+  <!-- Cara Bayar -->
+  <div class="how-to-section" id="pembayaran">
+    <h3>📌 Cara Dapat Link Grup (Bayar Rp1.000)</h3>
+    <div class="step"><div class="step-number">1</div><div>Scan QRIS di bawah</div></div>
+    <div class="step"><div class="step-number">2</div><div>Transfer <strong>Rp1.000</strong> (satu ribu rupiah)</div></div>
+    <div class="step"><div class="step-number">3</div><div>Kirim bukti transfer ke WA/Telegram/IG</div></div>
+    <div class="step"><div class="step-number">4</div><div>Admin akan kirim <strong>LINK GRUP AKTIF</strong> (bukan ditambahkan manual)</div></div>
+    
+    <img src="https://files.catbox.moe/8izjx2.jpg" alt="QRIS Dana" class="qris-img" onerror="this.src='https://placehold.co/300x300?text=QRIS+DANA&font=montserrat'">
+    
+    <div class="contact-buttons">
+      <a href="https://wa.me/6285936682759?text=Halo%20kak%2C%20saya%20sudah%20bayar%20Rp1.000%20untuk%20link%20grup. Bukti transfer:" style="background:#25d366;">💚 WhatsApp (085936682759)</a>
+      <a href="https://t.me/Hirrvon" target="_blank" style="background:#0088cc;">✈️ Telegram (@Hirrvon)</a>
+      <a href="https://instagram.com/hirrvontrinity" target="_blank" style="background:#e4405f;">📷 Instagram (@hirrvontrinity)</a>
+    </div>
+    <p style="text-align:center; margin-top:10px;">Atau DM: <strong>محمد طاهر</strong> / <strong>hirrvontrinity</strong></p>
+  </div>
+
+  <!-- PANEL ADMIN - BISA DI AKSES DENGAN MUDAH -->
+  <div class="admin-panel" id="adminPanel">
+    <h3>🔐 PANEL ADMIN (Ganti Link Grup Kapan Saja)</h3>
+    <p style="margin-bottom: 10px;">✨ Kamu bisa mengubah link grup utama. Pengguna yang bayar akan mendapat link TERBARU.</p>
+    
+    <label>🔗 Link Grup WhatsApp (baru):</label>
+    <input type="text" id="newLinkInput" class="admin-input" placeholder="https://chat.whatsapp.com/xxxx" value="https://chat.whatsapp.com/ILWplAjaar61CDgq3xffhP">
+    
+    <label>📛 Nama Grup Baru (opsional):</label>
+    <input type="text" id="newNamaGrup" class="admin-input" placeholder="Nama grup yang akan ditampilkan">
+    
+    <label>🏷️ Kategori:</label>
+    <select id="newKategoriGrup" class="admin-input">
+      <option value="bisnis">Bisnis & Jualan</option>
+      <option value="investasi">Investasi & Crypto</option>
+      <option value="edukasi">Edukasi & Kursus</option>
+    </select>
+    
+    <button class="btn-admin" onclick="gantiLinkUtama()">🔄 Ganti Link Grup & Tambah Grup Baru</button>
+    
+    <div class="link-list">
+      <strong>📋 LINK GRUP YANG AKTIF SAAT INI:</strong>
+      <div class="link-item" id="currentLinkDisplay">Memuat...</div>
+      <p style="font-size: 12px; margin-top: 10px; color: #94a3b8;">⚠️ Setiap pengguna yang konfirmasi akan dikirimi link di atas</p>
+    </div>
+    
+    <button class="btn-admin danger" onclick="tutupAdminPanel()">🔒 Tutup Panel Admin</button>
+  </div>
+
+  <!-- TOMbol Admin di Footer -->
+  <footer id="footer">
+    <p>⚠️ Setelah bayar dan konfirmasi, Anda akan dikirimi LINK GRUP (bukan ditambahkan otomatis)</p>
+    <p style="font-size:12px; margin-top:10px;">© 2025 JPM Grup Premium</p>
+    <div class="admin-trigger" id="adminTriggerBtn">🔧 Admin Access (Klik 3x)</div>
+  </footer>
+</div>
+
+<script>
+  // ========== KONFIGURASI ==========
+  let linkGrupUtama = "https://chat.whatsapp.com/ILWplAjaar61CDgq3xffhP";
+  
+  // Data grup yang ditampilkan di halaman (semua mengarah ke linkGrupUtama saat dikirim ke user)
+  let grupData = [
+    { id: 1, nama: "Grup Premium Cuan 2025", deskripsi: "Tempat jualan, bisnis, afiliasi", kategori: "bisnis", anggota: "2.1k", icon: "🛍️" },
+    { id: 2, nama: "Saham & Crypto Signal", deskripsi: "Signal harian + edukasi", kategori: "investasi", anggota: "1.5k", icon: "📈" },
+    { id: 3, nama: "AI & ChatGPT Master", deskripsi: "Belajar AI untuk cuan", kategori: "edukasi", anggota: "3.2k", icon: "🤖" },
+    { id: 4, nama: "UMKM Go Digital", deskripsi: "Tips jualan online", kategori: "bisnis", anggota: "980", icon: "🏪" },
+    { id: 5, nama: "Airdrop & Node Hunter", deskripsi: "Info airdrop gratis", kategori: "investasi", anggota: "2.7k", icon: "🪂" }
+  ];
+
+  // Tampilkan grup di halaman
+  function renderGrup(filter = "semua") {
+    const grid = document.getElementById("daftarGrup");
+    let filtered = grupData;
+    if (filter !== "semua") {
+      filtered = grupData.filter(g => g.kategori === filter);
+    }
+    
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="background:white; border-radius:20px; padding:40px; text-align:center;">😢 Belum ada grup di kategori ini</div>`;
+      return;
+    }
+    
+    grid.innerHTML = filtered.map(grup => `
+      <div class="card-grup">
+        <div style="font-size:3rem">${grup.icon}</div>
+        <div style="font-size:1.4rem; font-weight:bold; color:#075e54; margin-top:10px">${escapeHtml(grup.nama)}</div>
+        <div style="color:#666; margin:10px 0">${escapeHtml(grup.deskripsi)}</div>
+        <div style="display:flex; justify-content:space-between; margin:15px 0; color:#888">
+          <span>👥 ${grup.anggota} anggota</span>
+          <span>💰 Rp1.000</span>
+        </div>
+        <button class="btn-join" onclick="showPaymentModal()">
+          🔓 Beli Akses (Dapat Link)
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Tampilkan modal / scroll ke pembayaran
+  function showPaymentModal() {
+    document.getElementById('pembayaran').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    alert("⚠️ PERHATIAN: Transfer Rp1.000 ke QRIS, lalu konfirmasi ke WA/Telegram/IG.\nAnda akan dikirimi LINK GRUP (bukan ditambahkan manual ke grup).");
+  }
+
+  // Update tampilan link saat ini
+  function updateCurrentLinkDisplay() {
+    const display = document.getElementById('currentLinkDisplay');
+    if (display) {
+      display.innerHTML = `<a href="${linkGrupUtama}" target="_blank" style="color:#25d366; word-break:break-all;">${linkGrupUtama}</a>`;
+    }
+  }
+
+  // ========== FUNGSI ADMIN (GANTI LINK) ==========
+  function gantiLinkUtama() {
+    const linkBaru = document.getElementById('newLinkInput').value.trim();
+    const namaBaru = document.getElementById('newNamaGrup').value.trim();
+    const kategoriBaru = document.getElementById('newKategoriGrup').value;
+    
+    if (!linkBaru) {
+      alert("Masukkan link grup terlebih dahulu!");
+      return;
+    }
+    
+    if (!linkBaru.includes("chat.whatsapp.com")) {
+      alert("Link harus dari https://chat.whatsapp.com/xxxx");
+      return;
+    }
+    
+    // Ganti link utama
+    linkGrupUtama = linkBaru;
+    
+    // Jika admin mengisi nama grup baru, tambahkan ke daftar grup
+    if (namaBaru) {
+      const newId = grupData.length + 1;
+      grupData.unshift({  // tambah di awal biar keliatan
+        id: newId,
+        nama: namaBaru,
+        deskripsi: "Grup baru (update terbaru)",
+        kategori: kategoriBaru,
+        anggota: "Baru",
+        icon: "🆕"
+      });
+    }
+    
+    // Refresh tampilan
+    const activeFilter = document.querySelector('.kategori-btn.active').getAttribute('data-kategori');
+    renderGrup(activeFilter);
+    updateCurrentLinkDisplay();
+    
+    alert(`✅ BERHASIL!\nLink grup utama diubah menjadi:\n${linkGrupUtama}\n\nSekarang setiap pembeli yang konfirmasi akan dikirimi link ini.`);
+    
+    // Kosongkan input nama grup (biar gak double)
+    document.getElementById('newNamaGrup').value = '';
+  }
+  
+  // Panel admin
+  function bukaAdminPanel() {
+    document.getElementById('adminPanel').classList.add('show');
+    updateCurrentLinkDisplay();
+  }
+  
+  function tutupAdminPanel() {
+    document.getElementById('adminPanel').classList.remove('show');
+  }
+  
+  // Filter kategori
+  document.querySelectorAll('.kategori-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.kategori-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      renderGrup(this.getAttribute('data-kategori'));
+    });
+  });
+  
+  // ========== CARA AKSES ADMIN - MUDAH! ==========
+  // Cara 1: Klik tombol "Admin Access (Klik 3x)" di footer
+  const adminBtn = document.getElementById('adminTriggerBtn');
+  let clickCount = 0;
+  adminBtn.addEventListener('click', function() {
+    clickCount++;
+    if (clickCount >= 3) {
+      const password = prompt("🔐 Masukkan Password Admin:", "");
+      if (password === "admin123") {
+        bukaAdminPanel();
+        clickCount = 0;
+      } else if (password !== null) {
+        alert("Password salah! Coba 'admin123'");
+      }
+      clickCount = 0;
+    }
+    // Reset counter setelah 1 detik
+    setTimeout(() => { clickCount = 0; }, 1000);
+  });
+  
+  // Cara 2: Klik kanan footer 2x (alternative)
+  const footer = document.getElementById('footer');
+  footer.addEventListener('dblclick', function(e) {
+    if (e.button === 2) {  // klik kanan
+      const password = prompt("🔑 Admin Password:", "");
+      if (password === "admin123") {
+        bukaAdminPanel();
+      } else if (password !== null) {
+        alert("Password salah!");
+      }
+    }
+  });
+  
+  // Mencegah context menu muncul agar klik kanan bisa dipakai
+  footer.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+  
+  // Initial render
+  renderGrup("semua");
+  updateCurrentLinkDisplay();
+  
+  console.log("✅ Admin panel aktif! Cara akses:\n1. Klik 'Admin Access (Klik 3x)' di footer\n2. Password: admin123");
+</script>
+</body>
+</html>
